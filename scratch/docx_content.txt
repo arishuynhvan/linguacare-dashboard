@@ -1,0 +1,40 @@
+Gợi ý thực hiện bài tập lớn Nhà kho dữ liệu và tích hợp
+ (đây là một ví dụ tham khảo, sinh viên nên chọn dataset phù hợp để thực hiện)
+Thời hạn nộp bài tập lớn: Trước buổi học cuối cùng
+
+I. Danh sách các công cụ cần dùng (free)
+Nguồn dữ liệu có thể trích xuất : Hugging Face Datasets
+Tự động hóa (Orchestrator): GitHub Actions.
+Lakehouse: MotherDuck (Nền tảng Cloud cho DuckDB).
+Data Transformation: dbt Core (Data Build Tool).
+AI/ML: Google Colab.
+Dashboard & GenAI: Streamlit Cloud & Groq Cloud API (Llama 3).
+II. Gợi ý cho một Case Study về thương mại điện tử
+Giai đoạn 1: Thiết lập nền tảng và Nạp dữ liệu thô (Ingestion)
+* Bước 1.1: Đăng ký tài khoản MotherDuck và tạo một Database mới. Lấy Token để kết nối.
+* Bước 1.2: Truy cập Hugging Face tìm một bộ dữ liệu, ví dụ về Thương mại điện tử hoặc Bán lẻ (chẳng hạn như ecommerce-events).
+* Bước 1.3: Tạo một Repository trên GitHub (để chế độ Private). Vào phần Settings > Secrets để lưu MOTHERDUCK_TOKEN và HF_TOKEN.
+* Bước 1.4: Viết script Python (ingest.py) dùng thư viện datasets để tải dữ liệu và dùng thư viện duckdb để đưa dữ liệu vào MotherDuck.
+* Bước 1.5: Cấu hình GitHub Actions (file .yml) để script này tự động chạy vào 0h sáng mỗi ngày.
+Vai trò Lakehouse: Đây là tầng Bronze (Dữ liệu thô). Dữ liệu được nạp vào mà không cần chỉnh sửa để đảm bảo tính nguyên bản.
+Giai đoạn 2: Xây dựng lõi Lakehouse (Transformation)
+* Bước 2.1: Cài đặt dbt cục bộ hoặc dùng dbt Cloud (Free). Kết nối dbt với MotherDuck.
+* Bước 2.2: Xây dựng tầng Silver:
+Viết SQL để lọc dữ liệu rác, xử lý giá trị trống (NULL).
+Định dạng lại kiểu dữ liệu (Ngày tháng, Tiền tệ).
+* Bước 2.3: Xây dựng tầng Gold:
+Thiết kế bảng Fact (Giao dịch) và các bảng Dimension (Khách hàng, Sản phẩm) theo mô hình Kimball.
+Tạo các bảng phẳng (Wide Tables) phục vụ riêng cho huấn luyện AI.
+Vai trò Lakehouse: Sử dụng SQL để quản trị dữ liệu chặt chẽ và đảm bảo tính nhất quán (ACID).
+Giai đoạn 3: Huấn luyện AI và Kiểm chứng (Intelligence)
+* Bước 3.1: Mở Google Colab, kết nối với MotherDuck để lấy dữ liệu từ tầng Gold.
+* Bước 3.2: Xây dựng mô hình Khuyến nghị (Recommendation System). Ví dụ: Gợi ý sản phẩm dựa trên lịch sử mua hàng.
+* Bước 3.3: Đánh giá mô hình :
+Tính toán Precision@K (Trong 10 sản phẩm gợi ý, khách thực sự thích bao nhiêu?).
+Tính toán Recall@K (Gợi ý được bao nhiêu % sản phẩm khách cần?).
+Dùng thư viện SHAP để giải thích: "Tại sao khách hàng A lại được gợi ý mua Laptop?".
+* Bước 3.4: Lưu (Export) kết quả dự báo và mô hình vào lại MotherDuck.
+Giai đoạn 4: Trực quan báo cáo và Hỗ trợ ra quyết định (GenBI)
+* Bước 4.1: Viết code Streamlit để hiển thị các biểu đồ doanh thu (lấy từ tầng Gold).
+* Bước 4.2: Tích hợp Groq API. Trong Streamlit, viết một hàm để gửi yêu cầu đến Llama 3: "Dựa trên dữ liệu doanh thu tháng này, hãy cho biết 3 mặt hàng cần nhập thêm và giải thích lý do".
+* Bước 4.3: Deploy ứng dụng lên Streamlit Cloud để có thể xem online.

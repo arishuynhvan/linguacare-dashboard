@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: slv_error_categories
+    description: "Dynamic mapping of error tags to macro skills."
+    columns:
+      - name: error_type
+        tests:
+          - unique
+          - not_null
+      - name: macro_skill
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Grammar', 'Lexical', 'Mechanics', 'Spelling', 'Punctuation', 'Citation', 'Others']
+
+  - name: dim_students
+    description: "Student profiles dimensions table."
+    columns:
+      - name: student_id
+        tests:
+          - not_null
+      - name: dataset_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['nucle', 'bea19']
+
+  - name: dim_knowledge_nodes
+    description: "Taxonomy of knowledge errors."
+    columns:
+      - name: node_id
+        tests:
+          - unique
+          - not_null
+      - name: category
+        tests:
+          - not_null
+
+  - name: fact_sentence_diagnostics
+    description: "Fact table containing individual error events."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: doc_id
+        tests:
+          - not_null
+      - name: error_type
+        tests:
+          - not_null
+
+  - name: dim_learner_profiles
+    description: "Gold learner profile aggregation and feature matrix."
+    columns:
+      - name: student_id
+        tests:
+          - not_null
+      - name: total_tokens
+        tests:
+          - not_null
+      - name: total_error_density
+        tests:
+          - not_null

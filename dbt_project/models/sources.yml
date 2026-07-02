@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: main_silver
+    tables:
+      - name: slv_nucle_docs
+        description: "Metadata and text content from NUCLE SGML files."
+      - name: slv_nucle_m2_raw
+        description: "Edits and sentences from NUCLE .m2 files."
+      - name: slv_bea19_metadata
+        description: "Metadata and CEFR levels from BEA-2019 JSON files."
+      - name: slv_bea19_m2_raw
+        description: "Edits and sentences from BEA-2019 (FCE and WI+LOCNESS) .m2 files."

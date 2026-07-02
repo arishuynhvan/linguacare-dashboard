@@ -1,0 +1,13 @@
+dbt_linguacare:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../linguacare.duckdb'
+      extensions:
+        - httpfs
+        - parquet
+      # MotherDuck settings (uncomment and set MD_TOKEN environment variable for cloud)
+      # path: 'md:linguacare_db'
+      # config_options:
+      #   motherduck_token: "{{ env_var('MD_TOKEN', '') }}"
